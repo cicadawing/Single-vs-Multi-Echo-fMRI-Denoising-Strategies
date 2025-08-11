@@ -1,0 +1,1 @@
+This is used to push the imgs to MNI152 space, apply additional bandpass filtering, then calc TSNR, DVARS, perform parcellation, extract VE1, and calc functional connectivity averages over rolling windows to infer functional connectivity inflation

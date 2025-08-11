@@ -1,0 +1,5 @@
+Run from /home/tconstab1/kg98_scratch/Toby/WHOLEMBBP/workspace/PipelineComparisons/Multiecho/CODE_STEPS/Step2.Generate_Indices
+These scripts create a euclidean dist vector for each pairwise ROI in the schaefer/tian atlas, then aggregates all of the VE1, TSNR, etc info. I also look at QC-FC and QC-FC dist dependence
+
+We only run this on subjects that pass fMRIPrep - that have 767 volumes, and for whom there are no issues with FD
+Those subjects were removed from the original subject list

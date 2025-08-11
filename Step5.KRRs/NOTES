@@ -1,0 +1,7 @@
+Run from /home/tconstab1/kg98_scratch/Toby/WHOLEMBBP/workspace/PipelineComparisons/Multiecho/CODE_STEPS/Step3.BehaviourPrediction
+
+Can run in a forloop, or create a sequence of BASH scripts per pipeline and then submit to sbatch
+The idea is to run 10 fold cv (with 10 inner folds for L2 optimisation in KRR) - repeat this 20 times
+Then aggregate the results for plotting
+
+NOTE - subjects are those who pass inclusion based on FD, execution of preprocessing without errors, etc

@@ -1,0 +1,15 @@
+These scripts will run ME optcom, then ICA estimation in Melodic - Mixing Mat is then supplied to different ICA denoising algs
+
+These were all run from /home/tconstab1/kg98_scratch/Toby/WHOLEMBBP/workspace - except I did store the fsf doc in /home/tconstab1/kg98_scratch/Toby/WHOLEMBBP/workspace/derivatives/fmriPREP_pepolar/rest/tedana_melodic
+
+PLS NOTE - the mcflirt doc for AROMA/FIX is hidden in fMRIPrep archives. These were all brought forward and the rest of the work directories were destroyed to save space
+Command used below:
+for s in $(cat /home/tconstab1/kg98_scratch/Toby/WHOLEMBBP/workspace/subjlist.txt); do
+    mcflirt_doc=$(ls single_subject_${s}_wf/func_preproc_task_rest_dir_RL_echo_1_wf/bold_hmc_wf/mcflirt/sub-${s}_*mcf.nii.gz.par 2>/dev/null)
+    
+    if [ -f "$mcflirt_doc" ]; then
+        cp "$mcflirt_doc" "mcflirt_sub-${s}.par"
+    else
+        echo "File for subject $s not found!"
+    fi
+done

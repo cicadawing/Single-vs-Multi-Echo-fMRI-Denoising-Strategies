@@ -1,0 +1,15 @@
+All analyses were run from:
+/home/tconstab1/kg98_scratch/Toby/WHOLEMBBP/workspace
+
+Processing steps:
+
+Download data from XNAT.
+
+Prepare T1 data — as these were MP2RAGE acquisitions, run presurfer before further processing.
+
+Run fMRIPrep.
+
+Bidsification occurs throughout the workflow.
+
+Important note:
+The inclusion/exclusion criteria differ from MBBP634. For the medication-naïve cohort, manually remove participants with IDs ≥ MBBP634.

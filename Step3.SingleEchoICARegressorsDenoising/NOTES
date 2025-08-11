@@ -1,0 +1,23 @@
+I ran these from /home/tconstab1/kg98_scratch/Toby/WHOLEMBBP/workspace/PipelineComparisons/SingleEcho/CODE_STEPS/Step1.fMRIPrep_AROMA_Confound_Regression
+
+AllSteps.sh file executes these sh files as a kind of central control file.
+AllSteps will run all of these except FIX training. I ran this before AllSteps, but after Step.Initial_1_Melodic.sh
+I then run AROMA, FIX, and then re estimate FD per the higher TR (multiband sequences require special consideration according to pseudomotion with higher data sampling). I then regress head motion etc
+For RAPIDTIDE - the algorithm searches for subtle haemodynamic fluctuations as an alternative to GMSR. As such, it doesnt work well with FIX or ME-ICA (or likely +2P regression). So in these instances, I supplied a referent which does not include these applications - RAPIDTIDE creates the regressor based on the file without these applied, then applies to the file with FIX/ME-ICA etc. We do not need to worry about AROMA/Frist24 (+24P) cleaned files as these just remove motion info (per RAPIDTIDE docs)
+
+The nifti-wise IQM extraction steps are in the NEXT STEP AFTER THESE FILES dir
+
+
+
+PLS NOTE - the mcflirt doc for AROMA/FIX is hidden in fMRIPrep archives. These were all brought forward and the rest of the work directories were destroyed to save space in my work directory
+Command used below (from the fmriprep work folder):
+
+for s in $(cat /home/tconstab1/kg98_scratch/Toby/WHOLEMBBP/workspace/subjlist.txt); do
+    mcflirt_doc=$(ls single_subject_${s}_wf/func_preproc_task_rest_dir_RL_echo_1_wf/bold_hmc_wf/mcflirt/sub-${s}_*mcf.nii.gz.par 2>/dev/null)
+    
+    if [ -f "$mcflirt_doc" ]; then
+        cp "$mcflirt_doc" "mcflirt_sub-${s}.par"
+    else
+        echo "File for subject $s not found!"
+    fi
+done

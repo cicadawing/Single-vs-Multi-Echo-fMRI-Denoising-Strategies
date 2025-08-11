@@ -1,0 +1,8 @@
+xnat-utils (available at https://github.com/Australian-Imaging-Service/xnatutils)
+freesurfer 7.4.0
+presurfer (available at https://github.com/srikash/presurfer)
+ICA-AROMA (available at https://github.com/maartenmennes/ICA-AROMA)
+fsl 6.0.0
+CBIG's Kernel Ridge Regression (available at https://github.com/ThomasYeoLab/CBIG/tree/master/utilities/matlab/predictive_models/KernelRidgeRegression)
+matlab 2022b
+
